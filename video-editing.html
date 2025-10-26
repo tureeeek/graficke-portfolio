@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Editing - Tureček Tomáš</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .portfolio-hero {
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 140px 24px 70px;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(102, 126, 234, 0.1) 0%, transparent 60%);
+            animation: heroGlow 18s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes heroGlow {
+            0%, 100% { 
+                transform: scale(1) translate(0, 0); 
+                opacity: 0.4; 
+            }
+            50% { 
+                transform: scale(1.2) translate(5%, 5%); 
+                opacity: 0.25; 
+            }
+        }
+        
+        .portfolio-hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .portfolio-hero p {
+            font-size: 21px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .video-gallery {
+            padding: 60px 24px;
+        }
+        
+        .video-grid {
+            display: grid;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .video-item {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at top, rgba(102, 126, 234, 0.05), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .video-item:hover::before {
+            opacity: 1;
+        }
+        
+        .video-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .video-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            background: #000;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-thumbnail {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .video-link:hover .video-thumbnail {
+            transform: scale(1.08);
+            filter: brightness(0.75);
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 88px;
+            height: 88px;
+            background: rgba(239, 68, 68, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+        }
+        
+        .video-link:hover .play-button {
+            background: rgb(239, 68, 68);
+            transform: translate(-50%, -50%) scale(1.15);
+            box-shadow: 0 12px 32px rgba(239, 68, 68, 0.6);
+        }
+        
+        .play-button svg {
+            margin-left: 4px;
+        }
+        
+        .watch-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: #ef4444;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .watch-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .watch-button:hover::before {
+            left: 100%;
+        }
+        
+        .watch-button:hover {
+            background: #dc2626;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(239, 68, 68, 0.5);
+        }
+        
+        .video-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+        
+        .video-description {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 50px auto;
+            display: flex;
+            width: fit-content;
+        }
+        
+        .back-button:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateX(-6px);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-hero h1 {
+                font-size: 40px;
+            }
+            
+            .portfolio-hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Tureček Tomáš</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="index.html#about">O mně</a></li>
+                <li><a href="index.html#services">Služby</a></li>
+                <li><a href="index.html#contact">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="portfolio-hero">
+        <div class="container">
+            <h1>Video Editing</h1>
+            <p>Ukázky mé práce ve video editingu. Profesionální tvorba a střih v Adobe After Effects pro YouTube a další platformy.</p>
+        </div>
+    </section>
+
+    <!-- Video Gallery -->
+    <section class="video-gallery">
+        <div class="container">
+            <div class="video-grid">
+                <div class="video-item">
+                    <div class="video-wrapper">
+                        <video src="spotify reklama hotove.mp4" controls class="video-thumbnail" style="object-fit: contain;">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <h3 class="video-title">Spotify Reklama</h3>
+                    <p class="video-description">Nejnovější video projekt - Spotify reklama.</p>
+                </div>
+
+                <div class="video-item">
+                    <a href="https://www.youtube.com/watch?v=a7k0RjzaZQ0" target="_blank" class="video-link">
+                        <div class="video-wrapper">
+                            <img src="https://img.youtube.com/vi/a7k0RjzaZQ0/maxresdefault.jpg" alt="UNSTOPABLE" class="video-thumbnail">
+                            <div class="play-button">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="white">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+                    <h3 class="video-title">UNSTOPABLE</h3>
+                    <p class="video-description">Profesionální video editing s kreativním střihem a efekty.</p>
+                    <a href="https://www.youtube.com/watch?v=a7k0RjzaZQ0" target="_blank" class="watch-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                        Přehrát na YouTube
+                    </a>
+                </div>
+
+                <div class="video-item">
+                    <a href="https://www.youtube.com/watch?v=ecHkBoAB0YQ" target="_blank" class="video-link">
+                        <div class="video-wrapper">
+                            <img src="https://img.youtube.com/vi/ecHkBoAB0YQ/maxresdefault.jpg" alt="you mean i am a bad" class="video-thumbnail">
+                            <div class="play-button">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="white">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+                    <h3 class="video-title">you mean i am a bad</h3>
+                    <p class="video-description">Ukázka video editingu pro YouTube platformu.</p>
+                    <a href="https://www.youtube.com/watch?v=ecHkBoAB0YQ" target="_blank" class="watch-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                        Přehrát na YouTube
+                    </a>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Zpět na hlavní stránku
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Tureček Tomáš. Všechna práva vyhrazena.</p>
+            <a href="https://github.com/tureeeek" target="_blank" class="footer-link">GitHub</a>
+        </div>
+    </footer>
+
+    <!-- ULTRA SMOOTH SCROLL - Kompletně nový systém -->
+    <script>
+        (function() {
+            'use strict';
+            
+            let isScrolling = false;
+            
+            function customSmoothScroll(targetY, duration) {
+                if (isScrolling) return;
+                isScrolling = true;
+                
+                const startY = window.pageYOffset;
+                const diff = targetY - startY;
+                const startTime = performance.now();
+                
+                function easeInOutCubic(t) {
+                    return t < 0.5 
+                        ? 4 * t * t * t 
+                        : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+                }
+                
+                function scroll() {
+                    const elapsed = performance.now() - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const ease = easeInOutCubic(progress);
+                    const currentY = startY + (diff * ease);
+                    
+                    window.scrollTo(0, currentY);
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(scroll);
+                    } else {
+                        isScrolling = false;
+                    }
+                }
+                
+                requestAnimationFrame(scroll);
+            }
+            
+            document.addEventListener('DOMContentLoaded', function() {
+                // Zachytit VŠECHNY kliknutí na odkazy
+                document.addEventListener('click', function(e) {
+                    const link = e.target.closest('a');
+                    if (!link) return;
+                    
+                    const href = link.getAttribute('href');
+                    if (!href || !href.startsWith('#')) return;
+                    
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    
+                    // Scroll nahoru
+                    if (href === '#' || href === '#home') {
+                        customSmoothScroll(0, 1000);
+                        return;
+                    }
+                    
+                    // Scroll k elementu
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const navbarHeight = 80;
+                        const targetY = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                        customSmoothScroll(targetY, 1000);
+                    }
+                }, true); // use capture!
+            });
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
